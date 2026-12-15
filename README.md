@@ -4,9 +4,9 @@
 
 Loot, sell junk and repair on their own, and buy full stacks with one right-click.
 
-- **Loots** everything at once
-- **Sells** your gray items and repairs your gear at vendors
-- **Buys** a full stack with one right-click
+- Loots everything at once
+- Sells your gray items and repairs your gear at vendors
+- Buys a full stack with one right-click
 
 ## Features
 
@@ -21,7 +21,7 @@ Loot, sell junk and repair on their own, and buy full stacks with one right-clic
 1. Turn off any other auto loot addon
 2. Turn on Auto Loot in the game's Options under Controls
 3. Open a vendor. Your junk sells and your gear repairs on their own
-4. Tick **Buy Max Stack** at the top of the vendor window, then right-click what you want
+4. Tick Buy Max Stack at the top of the vendor window, then right-click what you want
 5. Type `/if` or `/itemflow`, or pick Item Flow in the addon menu, to turn each feature on or off
 
 ## Commands
