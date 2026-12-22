@@ -1,5 +1,3 @@
-<img src="https://raw.githubusercontent.com/miyankooo/ItemFlow/main/.github/icon.png" width="64" height="64" alt="">
-
 # Item Flow
 
 Loot, sell junk and repair on their own, and buy full stacks with one right-click.
