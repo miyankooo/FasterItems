@@ -1,27 +1,36 @@
 # Item Flow
 
-Loot, sell junk and repair on their own, and buy full stacks with one right-click.
+Loots everything at once, sells your junk, repairs your gear and buys full stacks at vendors.
 
-- Loots everything at once
-- Sells your gray items and repairs your gear at vendors
+- Takes all loot without opening the loot window
+- Sells gray items and repairs your gear when you open a vendor
 - Buys a full stack with one right-click
+
+## Why use it
+
+- Less clicking. Looting, selling and repairing happen on their own.
+- Faster farming. Every item goes to your bags at once.
+- You decide. Turn each feature on or off on its own.
 
 ## Features
 
-- Fast Loot takes every item without opening the loot window, unless you need to act
-- Sells your gray items at any vendor and tells you what they earned
-- Repairs your gear at repair vendors, from guild funds if you like
-- Buy Max Stack: a right-click at a vendor buys a full stack instead of one item
-- Turn each feature on or off on its own
+- Fast Loot takes every item at once and shows the loot window only when you need to act
+- Sell Junk sells your gray items and tells you what they earned
+- Repair Gear repairs everything at any vendor who can repair
+- Guild Repair pays from guild bank funds when your guild allows it
+- Buy Max Stack buys a full stack instead of one item
 
 ## Quick start
 
-1. Turn off any other auto loot addon
-2. Turn on Auto Loot in the game's Options under Controls
-3. Open a vendor. Your junk sells and your gear repairs on their own
-4. Tick Buy Max Stack at the top of the vendor window, then right-click what you want
-5. Type `/if` or `/itemflow`, or pick Item Flow in the addon menu, to turn each feature on or off
+1. Turn on Auto Loot in the game's Options under Controls
+2. Open a vendor to sell your junk and repair your gear
+3. Tick Buy Max Stack at the top of the vendor window, then right-click an item
+4. Type `/if` to turn each feature on or off
 
-## Commands
+## Good to know
 
-`/if`, `/if intro` and `/if help`
+- Guild Repair and Buy Max Stack are off until you turn them on
+- The loot window still shows when your bags are full or an item needs your OK
+- Bags you set to ignore junk selling keep their junk
+- The game still asks before you buy a costly item
+- Turn off other auto loot addons
