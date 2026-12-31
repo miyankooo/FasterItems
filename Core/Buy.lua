@@ -99,7 +99,7 @@ local function AttachTip(target, text, targetPoint, relativeRegion)
       tip:SetWidth(tip.width)
     end
     -- HelpTip's pool resets a tip before each use (HelpTip.lua, HelpTipReset). An own frame would keep its last close
-    -- as acknowledged, so a tip shown again by /if intro would count as seen once its target hides.
+    -- as acknowledged, so a tip shown again by /fi intro would count as seen once its target hides.
     tip:Reset()
     tip:Init(target, info, relativeRegion or target)
     tip:Show()
@@ -132,7 +132,7 @@ checkbox:SetScript("OnClick", function(self)
   AcknowledgeTip()
 end)
 
--- `/if intro` replays the tip: it shows now at an open vendor, or at the next one.
+-- `/fi intro` replays the tip: it shows now at an open vendor, or at the next one.
 function ns.ResetBuyMaxStackTip()
   ns.db.buyMaxStackTipSeen = false
   if checkbox:IsVisible() then ShowTip() end

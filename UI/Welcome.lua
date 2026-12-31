@@ -18,10 +18,10 @@ end
 function ns.PrintWelcome()
   local autoLoot = GetCVarBool("autoLootDefault") and "" or " Fast Loot needs Auto Loot on (Options, Controls)."
   ns.Print("Loots fast, sells junk and repairs at vendors. Open the " .. SurfaceLink(SETTINGS)
-    .. " or type /if to turn each feature on or off." .. autoLoot)
+    .. " or type /fi to turn each feature on or off." .. autoLoot)
 end
 
--- `/if intro` replays the onboarding: the welcome line now, and the Buy Max Stack tip at its next chance.
+-- `/fi intro` replays the onboarding: the welcome line now, and the Buy Max Stack tip at its next chance.
 function ns.ReplayIntro()
   ns.PrintWelcome()
   ns.ResetBuyMaxStackTip()

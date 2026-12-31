@@ -1,15 +1,15 @@
 ## Interface: 16001
-## Title: Item Flow
+## Title: Faster Items
 ## Notes: Loots everything at once, sells junk, repairs and buys full stacks.
 ## Author: miyanko
 ## Version: @project-version@
 ## Category: Inventory
 ## IconTexture: Interface\Icons\inv_misc_magnet
 ## X-Curse-Project-ID: 1785988
-## SavedVariables: ItemFlowDB
-## AddonCompartmentFunc: ItemFlow_CompartmentClick
-## AddonCompartmentFuncOnEnter: ItemFlow_CompartmentEnter
-## AddonCompartmentFuncOnLeave: ItemFlow_CompartmentLeave
+## SavedVariables: FasterItemsDB
+## AddonCompartmentFunc: FasterItems_CompartmentClick
+## AddonCompartmentFuncOnEnter: FasterItems_CompartmentEnter
+## AddonCompartmentFuncOnLeave: FasterItems_CompartmentLeave
 
 # Load order is the dependency order: Config owns the saved settings, then each feature module, Options builds the
 # settings page, the slash command and the addon-menu entry on top of them, and Welcome greets a new account.

@@ -1,4 +1,4 @@
-package-as: ItemFlow
+package-as: FasterItems
 
 manual-changelog:
   filename: CHANGELOG.md

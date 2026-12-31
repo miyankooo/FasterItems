@@ -23,7 +23,7 @@ end
 -- Modules read this table lazily, so it is safe that it stays empty until ADDON_LOADED.
 ns.db = {}
 
--- Every chat line reads "[Item Flow]: Sentence.", the bracketed title in the gold of Blizzard's own chat links
+-- Every chat line reads "[Faster Items]: Sentence.", the bracketed title in the gold of Blizzard's own chat links
 -- (ItemRef.lua), the rest in the chat frame's colour.
 function ns.Print(message)
   print(NORMAL_FONT_COLOR:WrapTextInColorCode("[" .. ns.title .. "]") .. ": " .. message)
@@ -31,14 +31,14 @@ end
 
 local function LoadSettings()
   -- No saved table yet means the account's first login with the addon, which gets the welcome line.
-  ns.firstRun = ItemFlowDB == nil
-  ItemFlowDB = ItemFlowDB or {}
+  ns.firstRun = FasterItemsDB == nil
+  FasterItemsDB = FasterItemsDB or {}
   for _, entry in ipairs(ns.SETTINGS) do
-    if ItemFlowDB[entry.key] == nil then
-      ItemFlowDB[entry.key] = entry.default
+    if FasterItemsDB[entry.key] == nil then
+      FasterItemsDB[entry.key] = entry.default
     end
   end
-  ns.db = ItemFlowDB
+  ns.db = FasterItemsDB
 end
 
 EventUtil.ContinueOnAddOnLoaded(addonName, LoadSettings)

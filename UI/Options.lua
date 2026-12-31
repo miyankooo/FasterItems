@@ -171,25 +171,25 @@ end
 
 -- One long command and one short alias. The bare command opens the main surface; help, intro and minimap
 -- (where there is a minimap button) are the shared words, and any other word prints the hint.
-SLASH_ITEMFLOW1, SLASH_ITEMFLOW2 = "/itemflow", "/if"
-SlashCmdList.ITEMFLOW = function(message)
+SLASH_FASTERITEMS1, SLASH_FASTERITEMS2 = "/fasteritems", "/fi"
+SlashCmdList.FASTERITEMS = function(message)
   local command = strtrim(message or ""):lower()
   if command == "" then
     ns.OpenSettings()
   elseif command == "help" or command == "?" then
-    ns.Print("Type /if for the settings, /if intro to see the welcome line and the tip again, "
-      .. "or /if help for this list.")
+    ns.Print("Type /fi for the settings, /fi intro to see the welcome line and the tip again, "
+      .. "or /fi help for this list.")
   elseif command == "intro" then
     ns.ReplayIntro()
   else
-    ns.Print("Unknown command. Type /if help for the list.")
+    ns.Print("Unknown command. Type /fi help for the list.")
   end
 end
 
 -- Addon Compartment entry points named in the toc. Blizzard calls them with the addon name first, then the menu row.
-ItemFlow_CompartmentClick = ns.OpenSettings
+FasterItems_CompartmentClick = ns.OpenSettings
 
-function ItemFlow_CompartmentEnter(_, menuButton)
+function FasterItems_CompartmentEnter(_, menuButton)
   GameTooltip:SetOwner(menuButton, "ANCHOR_LEFT")
   GameTooltip_SetTitle(GameTooltip, ns.title)
 
@@ -207,4 +207,4 @@ function ItemFlow_CompartmentEnter(_, menuButton)
   GameTooltip:Show()
 end
 
-ItemFlow_CompartmentLeave = GameTooltip_Hide
+FasterItems_CompartmentLeave = GameTooltip_Hide

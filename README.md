@@ -1,4 +1,4 @@
-# Item Flow
+# Faster Items
 
 Loots everything at once, sells your junk, repairs your gear and buys full stacks at vendors.
 
@@ -25,7 +25,7 @@ Loots everything at once, sells your junk, repairs your gear and buys full stack
 1. Turn on Auto Loot in the game's Options under Controls
 2. Open a vendor to sell your junk and repair your gear
 3. Tick Buy Max Stack at the top of the vendor window, then right-click an item
-4. Type `/if` to turn each feature on or off
+4. Type `/fi` to turn each feature on or off
 
 ## Good to know
 
