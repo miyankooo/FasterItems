@@ -33,4 +33,5 @@ Loots everything at once, sells your junk, repairs your gear and buys full stack
 - The loot window still shows when your bags are full or an item needs your OK
 - Bags you set to ignore junk selling keep their junk
 - The game still asks before you buy a costly item
+- When a full stack costs 150 gold or more, Buy Max Stack buys only the normal amount
 - Turn off other auto loot addons
