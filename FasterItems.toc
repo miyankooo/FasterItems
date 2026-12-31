@@ -4,7 +4,7 @@
 ## Author: miyanko
 ## Version: @project-version@
 ## Category: Inventory
-## IconTexture: Interface\Icons\inv_misc_magnet
+## IconTexture: 648208
 ## X-Curse-Project-ID: 1785988
 ## SavedVariables: FasterItemsDB
 ## AddonCompartmentFunc: FasterItems_CompartmentClick
