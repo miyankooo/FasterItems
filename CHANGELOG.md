@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/miyankooo/FasterItems/compare/v1.3.0...v2.0.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* the addon's folder is now FasterItems, and /fi and /fasteritems replace the old slash commands. Your settings start fresh. Restart the game after the update.
+
+### Features
+
+* Item Flow is now Faster Items ([4021556](https://github.com/miyankooo/FasterItems/commit/40215569b4fbb793604e6b26ffd061782340e95d))
+
 ## [1.3.0](https://github.com/miyankooo/FasterItems/compare/v1.2.0...v1.3.0) (2026-11-13)
 
 
