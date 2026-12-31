@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/miyankooo/FasterItems/compare/v2.0.0...v2.1.0) (2026-12-31)
+
+
+### Features
+
+* Faster Items has a new icon, golden speed arrows ([785853e](https://github.com/miyankooo/FasterItems/commit/785853e28e693ef4768d3406c0ede6b878a3216f))
+
 ## [2.0.0](https://github.com/miyankooo/FasterItems/compare/v1.3.0...v2.0.0) (2026-12-31)
 
 
