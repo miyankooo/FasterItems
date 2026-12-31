@@ -1,8 +1,6 @@
 local addonName, ns = ...
 
--- The looting follows SpeedyAutoLoot by Yuyuli, cut to what Forever runs. Blizzard's LootFrame lives under a
--- hidden parent, so every loot opens invisibly, and the window comes back to UIParent only when the player has
--- to act. An empty loot from a spammed interact never reaches that point, so it never draws.
+-- After SpeedyAutoLoot by Yuyuli: LootFrame opens under a hidden parent and returns when the player has to act.
 
 -- Errors that leave an item behind, so the player has to see the window.
 local STUCK_ERRORS = {
@@ -11,14 +9,10 @@ local STUCK_ERRORS = {
   [ERR_LOOT_ROLL_PENDING] = true,
 }
 
--- A key bound to the keyring holds item family 256.
-local KEY_FAMILY = 256
-
 local hiddenParent = CreateFrame("Frame", nil, UIParent)
-hiddenParent:SetToplevel(true)
 hiddenParent:Hide()
 
-local isLooting, isHidden, lastNumLoot, lootFailure, initialAutoLoot = false, true, nil, false, false
+local isLooting, isHidden, lastNumLoot, initialAutoLoot = false, true, nil, false
 
 -- The window opened under the hidden parent, so its open position is set again before it shows.
 local function AnchorLootFrame()
@@ -48,62 +42,22 @@ local function ParkLootFrame()
   LootFrame:SetParent(ns.db.fastLoot and hiddenParent or UIParent)
 end
 
--- True when the item has room: the keyring, a stack it tops up, the reagent bag for a crafting reagent or a free
--- slot in a bag that takes its family.
-local function ItemFits(itemLink, quantity)
-  local stackCount, _, _, _, _, _, _, _, _, isCraftingReagent = select(8, C_Item.GetItemInfo(itemLink))
-  local itemFamily = C_Item.GetItemFamily(itemLink)
-
-  if itemFamily == KEY_FAMILY and C_ActionBar.ShouldShowKeyring()
-    and C_Container.GetContainerNumFreeSlots(Enum.BagIndex.Keyring) > 0 then
-    return true
-  end
-
-  -- Item info can still be loading, so an unknown stack size skips the stack check.
-  local owned = C_Item.GetItemCount(itemLink)
-  if stackCount and owned > 0 and stackCount > 1 and (stackCount - owned) % stackCount >= quantity then
-    return true
-  end
-
-  for bag = BACKPACK_CONTAINER, NUM_TOTAL_EQUIPPED_BAG_SLOTS do
-    local freeSlots, bagFamily = C_Container.GetContainerNumFreeSlots(bag)
-    if freeSlots > 0 then
-      if bag == Enum.BagIndex.ReagentBag then
-        if isCraftingReagent then return true end
-      elseif not bagFamily or bagFamily == 0 or (itemFamily and bit.band(itemFamily, bagFamily) > 0) then
-        return true
+-- Loots every slot in one frame, last first. A slot without room comes back as a stuck error, which shows the window.
+local function StartLooting(numItems)
+  local hasLockedSlot = false
+  for slot = numItems, 1, -1 do
+    if GetLootSlotType(slot) ~= Enum.LootSlotType.None then
+      if select(6, GetLootSlotInfo(slot)) then
+        hasLockedSlot = true
+      else
+        LootSlot(slot)
       end
     end
   end
-  return false
+  if hasLockedSlot then ShowLootFrame() end
 end
 
--- False when the slot stays behind: locked or without room. Quality never holds a slot back, as in SpeedyAutoLoot
--- on Forever, whose group roll threshold only runs on Classic clients.
-local function LootOneSlot(slot)
-  local slotType = GetLootSlotType(slot)
-  if slotType == Enum.LootSlotType.None then return true end
-
-  local quantity, _, _, locked = select(3, GetLootSlotInfo(slot))
-  if locked then return false end
-  if slotType ~= Enum.LootSlotType.Item or ItemFits(GetLootSlotLink(slot), quantity) then
-    LootSlot(slot)
-    return true
-  end
-  return false
-end
-
--- Every slot in the same frame, last first. SpeedyAutoLoot spaces them 33 ms apart, but the server answers each
--- request on its own and a refused slot still comes back as a stuck error, so the spacing only delays the loot.
-local function StartLooting(numItems)
-  for slot = numItems, 1, -1 do
-    if not LootOneSlot(slot) then lootFailure = true end
-  end
-  if lootFailure then ShowLootFrame() end
-end
-
--- A spammed interact can flip the isAutoLoot payload, so the first event of a loot decides. Empty and repeated
--- events change nothing, which keeps the window parked. With Fast Loot off the game loots on its own.
+-- A spammed interact can flip isAutoLoot, so the first event of a loot decides and repeats change nothing.
 local function OnLootReady(isAutoLoot)
   isLooting = true
   if not ns.db.fastLoot then
@@ -131,7 +85,7 @@ local function OnBindConfirm(slot)
 end
 
 local function OnLootClosed()
-  isLooting, isHidden, lastNumLoot, lootFailure, initialAutoLoot = false, true, nil, false, false
+  isLooting, isHidden, lastNumLoot, initialAutoLoot = false, true, nil, false
   ParkLootFrame()
 end
 

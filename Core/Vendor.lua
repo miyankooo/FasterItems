@@ -8,7 +8,7 @@ local function IsBagExcluded(bag)
   return C_Container.GetBagSlotFlag(bag, Enum.BagSlotFlags.ExcludeJunkSell)
 end
 
--- Greys the vendor pays for, counted for the sale line. Locked slots are mid-move and cannot be sold yet. Count and total include whole stacks.
+-- Greys the vendor pays for, for the sale line. Locked slots are mid-move and cannot be sold yet.
 local function CountJunk()
   local count, total = 0, 0
   for bag = BACKPACK_CONTAINER, NUM_TOTAL_EQUIPPED_BAG_SLOTS do
@@ -26,8 +26,7 @@ local function CountJunk()
   return count, total
 end
 
--- Blizzard's Sell All Junk without its popup. The vendor window shows that button only when IsSellAllJunkEnabled, so
--- the same check keeps the line from claiming a sale. The total is approximate if the client counts non-greys as junk.
+-- Blizzard's Sell All Junk without its popup, only where the vendor window offers that button.
 local function SellJunk()
   if not ns.db.sellJunk or not C_MerchantFrame.IsSellAllJunkEnabled() then
     return
@@ -42,7 +41,7 @@ local function SellJunk()
   ns.Print(("Sold %d junk |4item:items; for %s."):format(count, C_CurrencyInfo.GetCoinTextureString(total)))
 end
 
--- False only while the repair waits for junk money. The server tops guild funds up from personal money, as the Blizzard button does.
+-- False only while the repair waits for junk money. The server tops guild funds up from personal money.
 local function TryRepair()
   if not ns.db.repairGear or not CanMerchantRepair() then
     return true
@@ -66,7 +65,7 @@ local function TryRepair()
   return true
 end
 
--- One repair per visit: GetRepairAllCost stays above zero until the server applies a sent repair, so PLAYER_MONEY is watched only while waiting.
+-- One repair per visit, since GetRepairAllCost stays above zero until the server applies it.
 local vendorFrame = CreateFrame("Frame")
 vendorFrame:RegisterEvent("MERCHANT_SHOW")
 vendorFrame:RegisterEvent("MERCHANT_CLOSED")

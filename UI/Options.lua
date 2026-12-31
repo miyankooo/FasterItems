@@ -1,28 +1,13 @@
 local _, ns = ...
 
--- Text in a font role: GameFontNormal (heading, gold), GameFontHighlight (body, white), GameFontDisable (muted,
--- grey), GameFontNormalLarge (title, 16 px, a dialog's subject line only).
-local function CreateText(parent, fontObject, layer)
-  local text = parent:CreateFontString(nil, layer or "ARTWORK")
-  text:SetFontObject(fontObject or GameFontHighlight)
+local function CreateText(parent, fontObject)
+  local text = parent:CreateFontString(nil, "ARTWORK")
+  text:SetFontObject(fontObject)
   text:SetJustifyH("LEFT")
   return text
 end
 
--- A GameTooltip owned by the hovered frame, filled with Blizzard's GameTooltip_* line helpers. A frame whose
--- template already sets OnEnter gets HookScript instead.
-local function AttachTooltip(frame, fill, anchor)
-  frame:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, anchor or "ANCHOR_RIGHT")
-    fill(GameTooltip, self)
-    GameTooltip:Show()
-  end)
-  frame:SetScript("OnLeave", GameTooltip_Hide)
-end
-
--- The addon's page in Blizzard's Settings window, as its own canvas, copying the settings list's look
--- (Blizzard_SettingsList.xml:14-30, Blizzard_SettingControls.xml, Blizzard_SettingControls.lua). Never a settings
--- list: a pick in a list dropdown runs addon code in Blizzard's pooled controls and taints its settings until /reload.
+-- An own canvas with the look of Blizzard_SettingsList.xml:14-30, since its pooled controls taint Blizzard's settings.
 local ROW_HEIGHT, ROW_SPACING, LABEL_X, INTRO_Y, INTRO_GAP = 26, 9, 37, -64, 16
 local categoryID
 
@@ -47,9 +32,7 @@ local function BuildPanel(introText, restoreDefaults)
   return panel
 end
 
--- One row below the previous one, its label in GameFontNormal from x 37 (52 for a dependent row) to the row's centre
--- less 85. Every control starts at the row's CENTER -40: a SettingsCheckboxTemplate, a WowStyle1DropdownTemplate
--- 220 wide, or a MinimalSliderWithSteppersTemplate 250 wide and 3 up. `above` is panel.intro for the first row.
+-- Offsets from Blizzard_SettingControls.xml. `above` is panel.intro for the first row.
 local CONTROL_X, DEPENDENT_INDENT = -40, 15
 local function AddRow(panel, above, label, fillTooltip, dependent)
   local gap = above == panel.intro and INTRO_GAP or ROW_SPACING
@@ -58,7 +41,7 @@ local function AddRow(panel, above, label, fillTooltip, dependent)
   row:SetPoint("TOPLEFT", above, "BOTTOMLEFT", above == panel.intro and -LABEL_X or 0, -gap)
   row:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", above == panel.intro and LABEL_X or 0, -gap)
   row:EnableMouse(true)
-  AttachTooltip(row, fillTooltip)
+  ns.AttachTooltip(row, fillTooltip)
   row.label = CreateText(row, GameFontNormal)
   row.label:SetPoint("LEFT", LABEL_X + (dependent and DEPENDENT_INDENT or 0), 0)
   row.label:SetPoint("RIGHT", row, "CENTER", -85, 0)
@@ -78,7 +61,6 @@ local function RegisterPanel(panel)
   categoryID = category:GetID()
 end
 
--- What the addon does, where it works and what stays the game's own, before any row asks for a choice.
 local INTRO = "Loots everything at once, sells your junk, repairs your gear and buys full stacks at vendors. "
   .. "Turn each feature on or off below.\n\n"
   .. "Fast Loot needs Auto Loot on (Options, Controls), or the Auto Loot key held. The loot window still shows "
@@ -102,8 +84,7 @@ local function SetValue(entry, value)
   UpdateEnabled()
 end
 
--- The vendor window's Buy Max Stack checkbox writes the same setting, so the page reads every value again each time
--- Blizzard shows it.
+-- The vendor window's checkbox writes the same setting, so the page rereads every value when it shows.
 local function Refresh()
   for _, entry in ipairs(ns.SETTINGS) do checkboxes[entry.key]:SetValue(ns.db[entry.key]) end
   UpdateEnabled()
@@ -117,8 +98,7 @@ local function RestoreDefaults()
   Refresh()
 end
 
--- The checkbox Blizzard's settings list builds for a checkbox row (SettingsCheckboxControlMixin), on the addon's own
--- canvas. A click on the row ticks it and each change plays the list's sound, as there.
+-- Works like Blizzard's SettingsCheckboxControlMixin: a click on the row ticks it and each change plays a sound.
 local function AddCheckboxRow(panel, above, entry)
   local function FillTooltip(tooltip)
     GameTooltip_SetTitle(tooltip, entry.label)
@@ -151,7 +131,7 @@ EventUtil.ContinueOnPlayerLogin(function()
   RegisterPanel(panel)
 end)
 
--- Opening in combat waits for combat to end, since the settings panel's open path has restrictions.
+-- The settings panel's open path is restricted in combat, so opening waits for its end.
 local waitingForCombat = false
 function ns.OpenSettings()
   if not categoryID then return end
@@ -169,8 +149,6 @@ function ns.OpenSettings()
   Settings.OpenToCategory(categoryID)
 end
 
--- One long command and one short alias. The bare command opens the main surface; help, intro and minimap
--- (where there is a minimap button) are the shared words, and any other word prints the hint.
 SLASH_FASTERITEMS1, SLASH_FASTERITEMS2 = "/fasteritems", "/fi"
 SlashCmdList.FASTERITEMS = function(message)
   local command = strtrim(message or ""):lower()
@@ -186,14 +164,13 @@ SlashCmdList.FASTERITEMS = function(message)
   end
 end
 
--- Addon Compartment entry points named in the toc. Blizzard calls them with the addon name first, then the menu row.
+-- Addon Compartment entry points named in the toc.
 FasterItems_CompartmentClick = ns.OpenSettings
 
 function FasterItems_CompartmentEnter(_, menuButton)
   GameTooltip:SetOwner(menuButton, "ANCHOR_LEFT")
   GameTooltip_SetTitle(GameTooltip, ns.title)
 
-  -- The current state: each feature and whether it is on.
   for _, entry in ipairs(ns.SETTINGS) do
     GameTooltip_AddColoredDoubleLine(GameTooltip, entry.label,
       ns.db[entry.key] and VIDEO_OPTIONS_ENABLED or VIDEO_OPTIONS_DISABLED, HIGHLIGHT_FONT_COLOR, HIGHLIGHT_FONT_COLOR)

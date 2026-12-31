@@ -11,8 +11,7 @@
 ## AddonCompartmentFuncOnEnter: FasterItems_CompartmentEnter
 ## AddonCompartmentFuncOnLeave: FasterItems_CompartmentLeave
 
-# Load order is the dependency order: Config owns the saved settings, then each feature module, Options builds the
-# settings page, the slash command and the addon-menu entry on top of them, and Welcome greets a new account.
+# Load order is the dependency order.
 
 Core\Config.lua
 Core\Loot.lua
