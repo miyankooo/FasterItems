@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/miyankooo/FasterItems/compare/v2.1.0...v2.1.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* Buy Max Stack no longer buys a full stack worth 150 gold or more without asking ([db8090d](https://github.com/miyankooo/FasterItems/commit/db8090d2195f5c5c9f85a31601dcb9f73c07171e))
+
 ## [2.1.0](https://github.com/miyankooo/FasterItems/compare/v2.0.0...v2.1.0) (2026-12-31)
 
 
