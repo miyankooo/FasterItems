@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/miyankooo/FasterItems/compare/v2.2.0...v2.3.0) (2027-01-01)
+
+
+### Features
+
+* the settings are a page of the game's own settings list ([728b9d9](https://github.com/miyankooo/FasterItems/commit/728b9d9233e89e4a6e6f1c97880786d05d657ee0))
+
 ## [2.2.0](https://github.com/miyankooo/FasterItems/compare/v2.1.1...v2.2.0) (2027-01-01)
 
 
