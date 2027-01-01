@@ -4,11 +4,11 @@ ns.title = C_AddOns.GetAddOnMetadata(addonName, "Title")
 
 -- Feeds the saved defaults and the settings page. A row with a parent greys out while that setting is off.
 ns.SETTINGS = {
-  { key = "fastLoot", default = true, label = "Fast Loot", tooltip = "Takes every item at once without showing the loot window. Needs Auto Loot on (Options, Controls), or hold the Auto Loot key.", onChange = function() ns.ApplyFastLoot() end },
-  { key = "sellJunk", default = true, label = "Sell Junk", tooltip = "Sells your grey items when you open a vendor." },
+  { key = "fastLoot", default = true, label = "Fast Loot", tooltip = "Takes every item at once without showing the loot window. Needs Auto Loot on (Options, Controls), or hold the Auto Loot key. The window still shows when you have to act, such as with full bags or a roll.", onChange = function() ns.ApplyFastLoot() end },
+  { key = "sellJunk", default = true, label = "Sell Junk", tooltip = "Sells your grey items when you open a vendor. Bags set to ignore junk selling keep theirs." },
   { key = "repairGear", default = true, label = "Repair Gear", tooltip = "Repairs your gear when you open a vendor who can repair." },
   { key = "guildRepair", default = false, label = "Guild Repair", tooltip = "Pays repairs from guild bank funds when your guild allows it. Your own money covers the rest.", parent = "repairGear" },
-  { key = "buyMaxStack", default = false, label = "Buy Max Stack", tooltip = "Right-clicking an item at a vendor buys a full stack. The vendor window has the same checkbox." },
+  { key = "buyMaxStack", default = false, label = "Buy Max Stack", tooltip = "Right-clicking an item at a vendor buys a full stack. The game still asks before a costly one. The vendor window has the same checkbox." },
 }
 
 -- False for a secret value, which addon code must not compare. A raise from issecretvalue counts as secret.

@@ -28,6 +28,7 @@ local function BuildPanel(introText, restoreDefaults)
   panel.intro = CreateText(panel, GameFontHighlight)
   panel.intro:SetPoint("TOPLEFT", LABEL_X, INTRO_Y)
   panel.intro:SetPoint("TOPRIGHT", -LABEL_X, INTRO_Y)
+  panel.intro:SetSpacing(4)
   panel.intro:SetText(introText)
   return panel
 end
@@ -42,6 +43,14 @@ local function AddRow(panel, above, label, fillTooltip, dependent)
   row:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", above == panel.intro and LABEL_X or 0, -gap)
   row:EnableMouse(true)
   ns.AttachTooltip(row, fillTooltip)
+  -- Blizzard's row highlight (HoverBackgroundTemplate, Blizzard_SettingControls.xml:4-10). The checkbox brings its own.
+  local highlight = row:CreateTexture(nil, "BACKGROUND")
+  highlight:SetColorTexture(1, 1, 1, 0.1)
+  highlight:SetPoint("TOPLEFT", -10, 0)
+  highlight:SetPoint("BOTTOMRIGHT", -5, 0)
+  highlight:Hide()
+  row:HookScript("OnEnter", function() highlight:Show() end)
+  row:HookScript("OnLeave", function() highlight:Hide() end)
   row.label = CreateText(row, GameFontNormal)
   row.label:SetPoint("LEFT", LABEL_X + (dependent and DEPENDENT_INDENT or 0), 0)
   row.label:SetPoint("RIGHT", row, "CENTER", -85, 0)
@@ -62,11 +71,7 @@ local function RegisterPanel(panel)
 end
 
 local INTRO = "Loots everything at once, sells your junk, repairs your gear and buys full stacks at vendors. "
-  .. "Turn each feature on or off below.\n\n"
-  .. "Fast Loot needs Auto Loot on (Options, Controls), or the Auto Loot key held. The loot window still shows "
-  .. "when you have to act, such as with full bags or a roll.\n\n"
-  .. "Junk sells through the vendor's own Sell All Junk, so bags set to ignore junk selling keep theirs. The game "
-  .. "still asks before you loot a bind on pickup item or buy a costly one."
+  .. "Hover a setting to see how it works."
 
 local checkboxes, rows = {}, {}
 
