@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/miyankooo/FasterItems/compare/v2.1.1...v2.2.0) (2027-01-01)
+
+
+### Features
+
+* the settings light up on hover and have a shorter intro, with the details in each tooltip ([df99965](https://github.com/miyankooo/FasterItems/commit/df999658a790cf98e0c399676789fc9046b2a15d))
+
 ## [2.1.1](https://github.com/miyankooo/FasterItems/compare/v2.1.0...v2.1.1) (2026-12-31)
 
 
